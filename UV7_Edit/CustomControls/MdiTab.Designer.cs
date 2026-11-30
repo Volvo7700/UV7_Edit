@@ -37,7 +37,8 @@ namespace UV7_Edit.CustomControls
             // 
             // button_close
             // 
-            this.button_close.Dock = System.Windows.Forms.DockStyle.Right;
+            this.button_close.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.button_close.Font = new System.Drawing.Font("Marlett", 7F);
             this.button_close.ForeColor = System.Drawing.SystemColors.ControlText;
             this.button_close.Location = new System.Drawing.Point(67, 2);
@@ -54,11 +55,12 @@ namespace UV7_Edit.CustomControls
             this.label_name.AutoEllipsis = true;
             this.label_name.AutoSize = true;
             this.label_name.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label_name.Location = new System.Drawing.Point(21, 2);
+            this.label_name.Location = new System.Drawing.Point(0, 2);
             this.label_name.MaximumSize = new System.Drawing.Size(200, 200);
             this.label_name.MinimumSize = new System.Drawing.Size(20, 20);
             this.label_name.Name = "label_name";
-            this.label_name.Size = new System.Drawing.Size(26, 20);
+            this.label_name.Padding = new System.Windows.Forms.Padding(21, 0, 21, 0);
+            this.label_name.Size = new System.Drawing.Size(68, 20);
             this.label_name.TabIndex = 1;
             this.label_name.Text = "Tab";
             this.label_name.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -66,7 +68,6 @@ namespace UV7_Edit.CustomControls
             // 
             // pictureBox_icon
             // 
-            this.pictureBox_icon.Dock = System.Windows.Forms.DockStyle.Left;
             this.pictureBox_icon.Location = new System.Drawing.Point(0, 2);
             this.pictureBox_icon.Name = "pictureBox_icon";
             this.pictureBox_icon.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
@@ -81,15 +82,15 @@ namespace UV7_Edit.CustomControls
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.AutoSize = true;
-            this.Controls.Add(this.label_name);
             this.Controls.Add(this.pictureBox_icon);
             this.Controls.Add(this.button_close);
+            this.Controls.Add(this.label_name);
             this.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Margin = new System.Windows.Forms.Padding(0);
             this.MaximumSize = new System.Drawing.Size(250, 24);
             this.Name = "MdiTab";
             this.Padding = new System.Windows.Forms.Padding(0, 2, 0, 2);
-            this.Size = new System.Drawing.Size(87, 24);
+            this.Size = new System.Drawing.Size(150, 24);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_icon)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();

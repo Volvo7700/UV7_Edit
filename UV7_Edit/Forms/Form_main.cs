@@ -196,8 +196,11 @@ namespace UV7_Edit.Forms
             }
 
             // WorkFolder
-            dirPanel.Path = Pref.Prefs.WorkFolder.Path; dirPanel.PathChanged += DirPanel_PathChanged;
+            dirPanel.PathChanged += DirPanel_PathChanged;
+            dirPanel.Path = Pref.Prefs.WorkFolder.Path;
         }
+
+        private string style = "body { font-family: Verdana } h1 { color:red }";
 
         private void DirPanel_PathChanged(object sender, EventArgs e)
         {
@@ -329,6 +332,8 @@ namespace UV7_Edit.Forms
 
         public void ChangeCSS(string css)
         {
+            style = css;
+
             foreach (Form_edit f in Application.OpenForms.OfType<Form_edit>())
             {
                 f.ChangeCSS(css);
@@ -337,7 +342,7 @@ namespace UV7_Edit.Forms
 
         private Form_edit NewForm(FileInfo file)
         {
-            Form_edit f = new Form_edit(file);
+            Form_edit f = new Form_edit(file, style);
             f.MdiParent = this;
             f.WindowState = FormWindowState.Maximized;
             f.Doc.SavedChanged += FileSavedChanged;

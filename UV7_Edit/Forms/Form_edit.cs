@@ -23,12 +23,14 @@ namespace UV7_Edit.Forms
             }
         }
 
+        private string style;
+
         /// <summary>
         /// Creates a new Form_edit
         /// Requires a Form_main as parent!
         /// </summary>
         /// <param name="file"></param>
-        public Form_edit(FileInfo file)
+        public Form_edit(FileInfo file, string style)
         {
             InitializeComponent();
             Doc = new Document(file);
@@ -49,6 +51,8 @@ namespace UV7_Edit.Forms
             this.UpdateStyles();
 
             LoadConfig();
+
+            ChangeCSS(style);
         }
 
         // MDI Optimization
@@ -97,7 +101,6 @@ namespace UV7_Edit.Forms
         }
 
         #region Preview
-        private string style = "body { font-family: Verdana } h1 { color:red }";
         private void EditorChanged(object sender, EventArgs e)
         {
             UpdateViewer();
