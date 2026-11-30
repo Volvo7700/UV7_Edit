@@ -28,6 +28,7 @@ namespace UV7_Edit.CustomControls
                     {
                         this.Title = System.IO.Path.GetFileName(value);
                         UpdateData();
+                        OnPathChanged();
                     }
                     catch
                     {
@@ -124,6 +125,14 @@ namespace UV7_Edit.CustomControls
                 }
             }
         }
+
+        private void OnPathChanged()
+        {
+            if (PathChanged != null)
+                PathChanged(this, EventArgs.Empty);
+        }
+
+        public event EventHandler PathChanged;
 
         public void UpdateElement(FileSystemEventArgs e)
         {

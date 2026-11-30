@@ -196,7 +196,27 @@ namespace UV7_Edit.Forms
             }
 
             // WorkFolder
-            dirPanel.Path = Pref.Prefs.WorkFolder.Path;
+            dirPanel.Path = Pref.Prefs.WorkFolder.Path; dirPanel.PathChanged += DirPanel_PathChanged;
+        }
+
+        private void DirPanel_PathChanged(object sender, EventArgs e)
+        {
+            string stylePath = Path.Combine(dirPanel.Path, "style.css");
+            if (File.Exists(stylePath))
+            {
+                try
+                {
+                    string style = File.ReadAllText(stylePath);
+                    if (!string.IsNullOrEmpty(style))
+                    {
+                        ChangeCSS(style);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Local style could not be loaded: {stylePath}{Environment.NewLine}{Environment.NewLine}{ex.ToString()}{Environment.NewLine}{ex.Message}", "Local style loading failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }   
         }
 
         private void SaveConfig()
@@ -267,8 +287,7 @@ namespace UV7_Edit.Forms
                 }
                 mi_fileType.MenuItems.Add(new MenuItem(f.FileFormat, FormatFileType) { Tag = f.FileFormat });
             }
-            if (!string.IsNullOrEmpty(filter)) filter += "|";
-            filter += $"{ Resources.Misc.FilterAllFiles }|*.*";
+            filter += $"|{ Resources.Misc.FilterAllFiles }|*.*";
             openFileDialog.Filter = filter;
         }
         #endregion Plugins
