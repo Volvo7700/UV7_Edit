@@ -41,7 +41,7 @@ namespace UV7_Edit.CustomControls
             | System.Windows.Forms.AnchorStyles.Right)));
             this.button_close.Font = new System.Drawing.Font("Marlett", 7F);
             this.button_close.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.button_close.Location = new System.Drawing.Point(67, 2);
+            this.button_close.Location = new System.Drawing.Point(48, 2);
             this.button_close.Name = "button_close";
             this.button_close.Size = new System.Drawing.Size(20, 20);
             this.button_close.TabIndex = 0;
@@ -53,7 +53,6 @@ namespace UV7_Edit.CustomControls
             // label_name
             // 
             this.label_name.AutoEllipsis = true;
-            this.label_name.AutoSize = true;
             this.label_name.Dock = System.Windows.Forms.DockStyle.Fill;
             this.label_name.Location = new System.Drawing.Point(0, 2);
             this.label_name.MaximumSize = new System.Drawing.Size(200, 200);
@@ -90,10 +89,9 @@ namespace UV7_Edit.CustomControls
             this.MaximumSize = new System.Drawing.Size(250, 24);
             this.Name = "MdiTab";
             this.Padding = new System.Windows.Forms.Padding(0, 2, 0, 2);
-            this.Size = new System.Drawing.Size(150, 24);
+            this.Size = new System.Drawing.Size(68, 24);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_icon)).EndInit();
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 

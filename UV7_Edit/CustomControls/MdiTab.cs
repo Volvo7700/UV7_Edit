@@ -53,7 +53,11 @@ namespace UV7_Edit.CustomControls
         public string Title
         {
             get => label_name.Text;
-            set => label_name.Text = value;
+            set
+            {
+                label_name.Text = value;
+                UpdateLabelLayout();
+            }
         }
 
         public Image Icon
@@ -72,6 +76,14 @@ namespace UV7_Edit.CustomControls
         private void button_close_Click(object sender, EventArgs e)
         {
             this.Dispose();
+        }
+
+        private void UpdateLabelLayout()
+        {
+            int maxWidth = this.MaximumSize.Width - label_name.Padding.Horizontal;
+            Size textSize = TextRenderer.MeasureText(label_name.Text, label_name.Font, new Size(maxWidth, int.MaxValue));
+
+            this.Width = Math.Min(textSize.Width + label_name.Padding.Horizontal, maxWidth);
         }
     }
 }
